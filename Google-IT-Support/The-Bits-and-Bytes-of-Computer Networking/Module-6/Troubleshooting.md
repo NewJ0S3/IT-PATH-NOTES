@@ -259,3 +259,55 @@ IPv6 addresses are written as eight groups of 16 bits, represented in hexadecima
 ### IPv6 Address Types and Structure
 
 Certain IPv6 address ranges are reserved for specific purposes, such as documentation (2001:0db8::), multicast (FF00::), and link-local unicast (FE80::). IPv6 addresses have a simple division: the first 64 bits are the network ID, and the last 64 bits are the host ID, allowing for enormous subnet sizes without traditional address classes.
+
+---
+
+**Version Field** is a 4-bit field that defines what version of IP is in use.
+
+**Traffic class field** is an 8-bit field that defines the type of traffic contained within the IP datagram, and allows for different classes of traffic to receive different priorities.
+
+**Flow label field** is a 20-bit field that’s used in conjunction with the traffic class field for routers to make decisions about the quality of service level  for a specific datagram.
+
+**Payload length field** is a 16-bit fiel that  defines how long the data payload section of the datagram is.
+
+**Next header field** is a unique concept to IPv6, and needs a little extra explanation.
+
+**Hop limit field** is an 8-bit field that’s identical in purpose to the TTL field in an IPv4 header.
+
+### IPv6 Header Structure
+
+The IPv6 header starts with a 4-bit version field, similar to IPv4, indicating the IP version. It includes an 8-bit traffic class field for prioritizing different types of traffic and a 20-bit flow label field to assist routers in managing quality of service.
+
+### Payload and Header Management
+
+The payload length field (16 bits) specifies the size of the data payload. The next header field is unique to IPv6, pointing to optional headers that follow the main header, allowing for a chain of headers without bloating the main header.
+
+### Additional Fields and Addressing
+
+The hop limit field (8 bits) functions like the IPv4 TTL field, limiting packet lifespan. Source and destination addresses are each 128 bits long, reflecting the expanded address space of IPv6.
+
+image.png
+
+---
+
+**IPv6 tunnels** Servers take incoming IPv6 traffic and encapsulate it within traditional IPv4 datagram.
+
+**IPv6 tunnel broker** Companies that provide IPv6 tunneling endpoints for you, so you don’t have to introduce additional equipment to your network.
+
+### IPv6 and IPv4 Coexistence
+
+The entire Internet cannot switch to IPv6 simultaneously due to legacy devices and coordination challenges. IPv6 and IPv4 traffic must coexist, allowing organizations to transition individually.
+
+### IPv4-Mapped Address Space
+
+IPv6 reserves address space that maps directly to IPv4 addresses, identified by a specific prefix pattern. This mapping allows IPv4 traffic to travel over IPv6 networks and vice versa.
+
+### IPv6 Tunneling
+
+IPv6 tunnels encapsulate IPv6 packets inside IPv4 datagrams to traverse IPv4 networks. Tunnel brokers provide tunneling endpoints, simplifying IPv6 adoption without extra hardware.
+
+### The Future of Networking
+
+Various tunneling protocols compete, but tunneling is a temporary solution. Eventually, IPv6 will become the dominant protocol, eliminating the need for tunnels.
+
+---
